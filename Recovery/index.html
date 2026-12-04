@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caicos Cove | Recovery Plan · For The Record</title>
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F1B2A;--navy2:#1B2D45;--paper:#F5F3EE;--sand:#EDEAE1;--white:#FFFFFF;
+  --ink:#16191E;--bone:#F2F4F6;--muted:#57606C;--dim:#9AA3AE;--line:#D6D1C2;
+  --orange:#F67A1C;--soft:#FDEEDF;--blue:#1273C8;--pale:#E8F1FA;--lime:#C6F432;
+  --muted-green:#CBD79C;
+  --font-display:Gabarito,"Arial Black",sans-serif;--font-body:Figtree,Arial,sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --display:Gabarito,"Arial Black",sans-serif;--body:Figtree,Arial,sans-serif;--mono:"IBM Plex Mono",monospace;
+  --radius:20px;--pill:999px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;height:60px;padding:0 2rem;background:var(--navy);color:var(--bone);display:flex;align-items:center;justify-content:space-between;z-index:100;border-bottom:1px solid rgba(242,244,246,.12)}
+.nav-brand{font:600 .78rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--bone);text-decoration:none;white-space:nowrap}
+.nav-brand .colon{color:var(--orange)}
+.nav-brand .client{color:var(--dim);margin-left:.6rem}
+.nav-links{display:flex}
+.nav-links a{padding:0 .85rem;line-height:60px;font:500 .82rem var(--body);color:var(--dim);text-decoration:none;transition:color .15s}
+.nav-links a:hover,.nav-links a.active{color:var(--bone)}
+.hamburger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--bone);transition:.2s}
+.nav-mobile{display:none;position:fixed;top:60px;left:0;right:0;background:var(--navy);z-index:99;flex-direction:column;padding:.5rem 0 1rem;border-bottom:1px solid rgba(242,244,246,.12)}
+.nav-mobile.open{display:flex}
+.nav-mobile a{color:var(--bone);text-decoration:none;padding:.85rem 22px;font:500 1rem var(--body)}
+#progress{position:fixed;top:60px;left:0;height:3px;width:0;background:var(--orange);z-index:101}
+
+/* Cover */
+.cover{background:var(--navy);color:var(--bone);min-height:100vh;display:flex;align-items:flex-end;padding:120px 3rem 6rem}
+.cover-inner{max-width:1200px;width:100%;margin:0 auto}
+.eyebrow{font:600 12px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cover .eyebrow{color:var(--dim)}
+.cover h1{font:900 clamp(3rem,9vw,8.5rem)/.9 var(--display);text-transform:uppercase;letter-spacing:-.05em;margin:1.5rem 0 2rem;opacity:0;transform:translateY(24px);animation:rise .9s .15s forwards}
+.cover h1 .l2{display:block;color:var(--lime)}
+.cover-meta{display:flex;gap:3rem;flex-wrap:wrap;border-top:1px solid rgba(242,244,246,.12);padding-top:1.5rem;opacity:0;animation:rise .9s .45s forwards}
+.cover-meta small{display:block;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:.3rem}
+.cover-meta b{font:700 1.05rem var(--body)}
+.cover-meta .first b{color:var(--orange)}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* Content */
+.content{max-width:1200px;margin:0 auto;padding:0 3rem}
+.section{padding:5rem 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.section.visible{opacity:1;transform:none}
+.section:last-of-type{border-bottom:0}
+.section-header{display:flex;align-items:baseline;gap:1.25rem;margin-bottom:1.75rem}
+.section-num{font:600 .9rem var(--mono);letter-spacing:.12em;color:var(--orange)}
+.section-title{font:800 clamp(2rem,4.2vw,3.6rem)/.97 var(--display);text-transform:uppercase;letter-spacing:-.045em}
+.sub-heading{font:700 1.45rem/1.2 var(--display);margin:2.75rem 0 1rem;letter-spacing:-.01em}
+.red-label{font:600 .78rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:1.75rem 0 .6rem}
+p{font-size:1.05rem;line-height:1.7;margin-bottom:.85rem;max-width:75ch}
+.bullet-list{list-style:none;margin:.5rem 0 1.25rem;max-width:80ch}
+.bullet-list li{font-size:1rem;padding:.3rem 0 .3rem 1.4rem;position:relative}
+.bullet-list li::before{content:"";position:absolute;left:0;top:.85rem;width:7px;height:7px;border-radius:50%;background:var(--orange)}
+ol.num-list{list-style:none;counter-reset:n;margin:.5rem 0 1.25rem}
+ol.num-list li{counter-increment:n;padding:.35rem 0 .35rem 2.4rem;position:relative;font-size:1rem}
+ol.num-list li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:.45rem;font:600 .8rem var(--mono);color:var(--orange);letter-spacing:.06em}
+.statement{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:1.75rem 2rem;margin:1.75rem 0}
+.statement p{font:700 1.3rem/1.35 var(--display);margin:0;color:var(--ink);max-width:none}
+.statement.navy{background:var(--navy);border-color:var(--navy);color:var(--bone)}
+.statement.navy p{color:var(--bone)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0}
+.pillar{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem 1.6rem}
+.pillar span{font:600 .78rem var(--mono);color:var(--orange);letter-spacing:.1em}
+.pillar b{display:block;font:800 1.3rem/1.15 var(--display);margin-top:.6rem}
+.price-row{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:1.5rem 0 1.25rem;max-width:640px}
+.stat{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.6rem}
+.stat b{display:block;font:800 2.6rem/1 var(--display);letter-spacing:-.04em}
+.stat.first b{color:var(--orange)}
+.stat small{display:block;margin-top:.6rem;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* Tables */
+.table-wrap{overflow-x:auto;margin:1rem 0 1.5rem;background:var(--white);border:1px solid var(--line);border-radius:var(--radius)}
+table.data{width:100%;border-collapse:collapse;min-width:420px}
+table.data th{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:1rem 1.1rem;border-bottom:1px solid var(--line);background:var(--sand)}
+table.data td{padding:.85rem 1.1rem;font-size:1rem;border-bottom:1px solid var(--line);vertical-align:top}
+table.data tr:last-child td{border-bottom:0}
+table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.data.narrow{min-width:0}
+.table-wrap.fit{display:inline-block;min-width:min(100%,460px)}
+
+/* Section comments */
+.section-comment-btn{margin-top:2.5rem;display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:.55rem 1.1rem;border-radius:var(--pill);border:1.5px solid var(--line);background:transparent;font:600 .88rem var(--body);color:var(--muted);cursor:pointer}
+.section-comment-btn:hover{border-color:var(--ink);color:var(--ink)}
+.section-comment-btn .cb-count{font:600 .72rem var(--mono);padding:.1rem .4rem;min-width:20px;border-radius:var(--pill);background:var(--soft);color:var(--ink);text-align:center}
+.comment-panel{display:none;margin-top:1rem;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;max-width:760px}
+.comment-panel.open{display:block}
+.comment-item{padding:.85rem 0;border-bottom:1px solid var(--line)}
+.comment-item:first-child{padding-top:0}
+.comment-item-name{font:700 1rem var(--body)}
+.comment-item-time{font:500 .78rem var(--mono);color:var(--muted);margin-left:.5rem;letter-spacing:.04em}
+.comment-item-text{font-size:.95rem;margin-top:.25rem;white-space:pre-wrap}
+.no-comments{font-size:.9rem;color:var(--muted);padding-bottom:.75rem}
+.comment-form{display:flex;flex-direction:column;gap:.6rem;margin-top:1rem}
+.comment-form textarea,.comment-form input[type=text]{font:.95rem var(--body);padding:.7rem .85rem;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.comment-form textarea{min-height:80px;resize:vertical}
+.comment-form-row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.comment-form-row input{flex:1;min-width:160px}
+.comment-post-btn,.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.6rem 1.3rem;border-radius:var(--pill);background:var(--orange);color:var(--navy);border:0;font:700 .9rem var(--body);cursor:pointer;transition:background .15s,color .15s}
+.comment-post-btn:hover,.btn:hover{background:var(--ink);color:var(--white)}
+.btn-secondary{background:transparent;color:var(--ink);border:1.5px solid currentColor}
+.btn-secondary:hover{background:var(--ink);color:var(--white)}
+.comment-status{font:.82rem var(--body);color:var(--muted)}
+
+  /* ================= TRACKER ================= */
+  .tk-phase{margin-bottom:2.5rem;}
+  .tk-phase-hdr{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;}
+  .tk-phase-rule{flex:1;height:1px;background:var(--line);}
+  .tk-phase-pill{background:var(--navy);border-radius:var(--pill);padding:.55rem 1.3rem;flex-shrink:0;}
+  .tk-phase-lbl{font-family:var(--font-mono);font-size:.76rem;font-weight:600;letter-spacing:.12em;color:var(--bone);text-transform:uppercase;}
+  .tk-progress-wrap{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.4rem;margin-bottom:2rem;display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;}
+  .tk-progress-stat{font-family:var(--font-display);font-size:1.6rem;font-weight:800;letter-spacing:-.04em;color:var(--orange);white-space:nowrap;}
+  .tk-progress-stat span{color:var(--ink);}
+  .tk-progress-track{flex:1;min-width:160px;height:8px;background:var(--sand);border-radius:4px;overflow:hidden;}
+  .tk-progress-fill{height:100%;background:var(--orange);border-radius:4px;transition:width .5s ease;}
+  .tk-progress-lbl{font-family:var(--font-mono);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+
+  .tk-area{font-family:var(--font-mono);font-size:.66rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:.35rem;}
+  .tk-body-mobile{display:flex;flex-direction:column;gap:.85rem;}
+  .tk-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.25rem 1.25rem;}
+  .tk-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding-bottom:.9rem;border-bottom:1px solid var(--line);margin-bottom:1rem;}
+  .tk-action-wrap{flex:1;min-width:0;}
+  .tk-action{font-size:1rem;font-weight:500;line-height:1.5;color:var(--ink);}
+  .tk-action.hidden{display:none;}
+  .tk-card-controls{display:flex;align-items:center;gap:.5rem;flex-shrink:0;}
+  .tk-icon-btn{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:8px;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);flex-shrink:0;transition:all .15s;font-size:.85rem;}
+  .tk-icon-btn:hover{border-color:var(--orange);color:var(--orange);}
+  .tk-icon-btn.has-comments{color:var(--ink);}
+  .tk-comment-btn{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:8px;height:36px;padding:0 .7rem;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem;color:var(--muted);flex-shrink:0;transition:all .15s;font-family:var(--font-mono);font-size:.66rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;}
+  .tk-comment-btn:hover{border-color:var(--orange);color:var(--orange);}
+  .tk-comment-btn.has-comments{color:var(--ink);}
+  .tk-badge{position:absolute;top:-7px;right:-7px;background:var(--orange);color:var(--navy);font-size:.62rem;font-weight:700;border-radius:8px;min-width:16px;height:16px;padding:0 3px;display:flex;align-items:center;justify-content:center;line-height:1;}
+  .tk-status-label{font-family:var(--font-mono);font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;display:block;}
+  select.tk-status-select{width:100%;display:block;text-align:center;text-align-last:center;-moz-text-align-last:center;padding:.7rem 1rem;border:1px solid transparent;border-radius:var(--pill);font-family:var(--font-body);font-weight:700;font-size:.9rem;cursor:pointer;appearance:none;-webkit-appearance:none;}
+  .tk-status-select.status-pending{background:var(--sand);color:var(--muted);border-color:var(--line);}
+  .tk-status-select.status-in-progress{background:var(--pale);color:var(--blue);border-color:rgba(18,115,200,.25);}
+  .tk-status-select.status-complete{background:var(--soft);color:#B4540A;border-color:rgba(246,122,28,.35);}
+  .tk-edit-wrap{display:none;margin-top:.4rem;}
+  .tk-edit-wrap.open{display:block;}
+  .tk-edit-textarea{width:100%;padding:.6rem .75rem;border:1.5px solid var(--orange);border-radius:8px;font-family:var(--font-body);font-size:.96rem;line-height:1.5;resize:vertical;outline:none;background:var(--white);color:var(--ink);display:block;margin-bottom:.5rem;min-height:64px;}
+  .tk-edit-actions{display:flex;gap:.5rem;}
+  .tk-edit-save{background:var(--orange);color:var(--navy);border:none;border-radius:var(--pill);padding:.5rem 1.15rem;font-family:var(--font-body);font-size:.82rem;font-weight:700;cursor:pointer;}
+  .tk-edit-save:hover{background:var(--ink);color:var(--white);}
+  .tk-edit-save:disabled{opacity:.5;cursor:default;}
+  .tk-edit-cancel{background:transparent;color:var(--muted);border:1.5px solid var(--line);border-radius:var(--pill);padding:.5rem 1.15rem;font-family:var(--font-body);font-size:.82rem;font-weight:600;cursor:pointer;}
+  .tk-edit-cancel:hover{border-color:var(--orange);color:var(--orange);}
+  .tk-comment-panel{display:none;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line);}
+  .tk-comment-panel.open{display:block;}
+  .tk-comment-thread{margin-bottom:.75rem;display:flex;flex-direction:column;gap:.6rem;}
+  .tk-comment-item{border-left:3px solid var(--orange);border-radius:0 8px 8px 0;padding:.6rem .85rem;background:var(--paper);}
+  .tk-comment-item-header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.25rem;margin-bottom:.25rem;}
+  .tk-comment-item-name{font-family:var(--font-display);font-weight:700;font-size:.9rem;color:var(--ink);}
+  .tk-comment-item-time{font-size:.72rem;color:var(--muted);}
+  .tk-comment-item-text{font-size:.9rem;line-height:1.55;color:var(--ink);margin:0;}
+  .tk-no-comments{font-size:.86rem;color:var(--muted);font-style:italic;margin-bottom:.75rem;}
+  .tk-comment-form textarea{width:100%;padding:.55rem .7rem;border:1px solid var(--line);border-radius:8px;font-family:var(--font-body);font-size:.9rem;resize:vertical;outline:none;background:var(--white);color:var(--ink);display:block;margin-bottom:.5rem;min-height:52px;}
+  .tk-comment-form-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;}
+  .tk-comment-form input[type=text]{flex:1;min-width:130px;padding:.5rem .6rem;border:1px solid var(--line);border-radius:8px;font-family:var(--font-body);font-size:.9rem;outline:none;background:var(--white);color:var(--ink);}
+  .tk-comment-post-btn{background:var(--orange);color:var(--navy);border:none;border-radius:var(--pill);padding:.55rem 1.15rem;font-family:var(--font-body);font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap;}
+  .tk-comment-post-btn:hover{background:var(--ink);color:var(--white);}
+  .tk-comment-post-btn:disabled{opacity:.5;cursor:default;}
+  .tk-comment-status{font-size:.78rem;color:var(--muted);margin-top:.3rem;}
+  .tk-table-wrap{display:none;}
+  .tk-table{width:100%;border-collapse:separate;border-spacing:0;background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  .tk-table thead th{background:var(--navy);color:var(--bone);font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;text-align:left;padding:.8rem 1rem;font-weight:600;}
+  .tk-table thead th.tk-th-center{text-align:center;}
+  .tk-table tbody tr.tk-row td{border-top:1px solid var(--line);}
+  .tk-table tbody tr.tk-row:first-child td{border-top:none;}
+  .tk-table tbody tr.tk-row:hover{background:var(--paper);}
+  .tk-table td{padding:.85rem 1rem;font-size:.95rem;color:var(--ink);vertical-align:middle;}
+  .tk-table td.tk-td-area{width:170px;font-family:var(--font-mono);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);line-height:1.5;}
+  .tk-table td.tk-td-action{line-height:1.5;}
+  .tk-table td.tk-td-action .tk-action{font-size:.97rem;}
+  .tk-table td.tk-td-status{width:170px;}
+  .tk-table td.tk-td-comments{width:80px;text-align:center;}
+  .tk-table td.tk-td-edit{width:56px;text-align:center;}
+  .tk-table td.tk-td-delete{width:56px;text-align:center;}
+  .tk-table td.tk-td-edit .tk-icon-btn,.tk-table td.tk-td-comments .tk-icon-btn,.tk-table td.tk-td-delete .tk-icon-btn{margin:0 auto;}
+  .tk-table select.tk-status-select{font-size:.8rem;padding:.5rem .5rem;}
+  .tk-comment-row{display:none;}
+  .tk-comment-row.open{display:table-row;}
+  .tk-comment-row td{padding:0;}
+  .tk-comment-row-inner{padding:1.1rem 1.5rem 1.25rem;background:var(--paper);border-top:1px solid var(--line);}
+  .tk-add-form{display:flex;gap:.6rem;margin-top:.75rem;flex-wrap:wrap;}
+  .tk-add-form input{flex:1;min-width:180px;font-family:var(--font-body);font-size:.95rem;padding:.6rem .75rem;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink);outline:none;}
+  .tk-add-form input:focus{border-color:var(--orange);}
+  .tk-add-form input.tk-add-area{flex:0 1 220px;}
+  .tk-add-btn{font-family:var(--font-body);font-weight:700;font-size:.86rem;padding:.6rem 1.2rem;border:none;border-radius:var(--pill);cursor:pointer;background:var(--orange);color:var(--navy);}
+  .tk-add-btn:hover{background:var(--ink);color:var(--white);}
+  .tk-add-toggle{margin-top:.9rem;background:none;border:2px dashed var(--line);border-radius:12px;width:100%;padding:.8rem;font-family:var(--font-mono);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.76rem;color:var(--muted);cursor:pointer;}
+  .tk-add-toggle:hover{border-color:var(--orange);color:var(--orange);}
+
+footer{background:var(--navy);color:var(--dim);padding:3rem;margin-top:3rem}
+footer .inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+footer .colon{color:var(--orange)}
+footer b{color:var(--bone);font-weight:600}
+
+@media(max-width:768px){
+  nav{padding:0 22px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .nav-brand .client{display:none}
+  .cover{padding:110px 22px 4rem}
+  .content{padding:0 22px}
+  .section{padding:3.5rem 0}
+  .pillars{grid-template-columns:1fr}
+  .price-row{grid-template-columns:1fr 1fr}
+  .stat b{font-size:2rem}
+  .statement{padding:1.4rem}
+  .statement p{font-size:1.15rem}
+  footer{padding:2rem 22px}
+}
+@media(max-width:600px){
+  .tk-card-top{flex-direction:column;gap:.85rem;}
+  .tk-card-controls{align-self:flex-start;}
+}
+@media(min-width:901px){
+  .tk-body-mobile{display:none;}
+  .tk-table-wrap{display:block;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="#top">For The Record<span class="colon">:</span><span class="client">Caicos Cove</span></a>
+  <div class="nav-links">
+    <a href="#s00">Strategic Direction</a>
+    <a href="#s01">Pricing</a>
+    <a href="#s02">Creator Connections</a>
+    <a href="#s03">PPC</a>
+    <a href="#s04">Tracker</a>
+  </div>
+  <button class="hamburger" aria-label="Menu" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <a href="#s00" onclick="toggleMenu()">Strategic Direction</a>
+  <a href="#s01" onclick="toggleMenu()">1. Pricing &amp; Promotional Strategy</a>
+  <a href="#s02" onclick="toggleMenu()">2. Creator Connections</a>
+  <a href="#s03" onclick="toggleMenu()">3. PPC Strategy</a>
+  <a href="#s04" onclick="toggleMenu()">4. Implementation Tracker</a>
+</div>
+<div id="progress"></div>
+
+<header class="cover" id="top">
+  <div class="cover-inner">
+    <div class="eyebrow">For The Record</div>
+    <h1>Caicos Cove<span class="l2">Recovery Plan</span></h1>
+    <div class="cover-meta">
+      <div class="first"><b>December 2026</b></div>
+    </div>
+  </div>
+</header>
+
+<main class="content">
+
+<!-- Strategic Direction -->
+<section class="section" id="s00">
+  <div class="section-header"><span class="section-title">Strategic Direction</span></div>
+  <p>Based on the account's performance to date, we recommend focusing on three key areas:</p>
+  <div class="pillars">
+    <div class="pillar"><span>01</span><b>Pricing &amp; Promotional Strategy</b></div>
+    <div class="pillar"><span>02</span><b>PPC Strategy</b></div>
+    <div class="pillar"><span>03</span><b>Creator Connections</b></div>
+  </div>
+  <div class="statement navy"><p>Our immediate priority is to improve conversion, generate consistent daily sales and reduce advertising costs.</p></div>
+  <p>With the product listing and Brand Store already optimized and creator-generated content available on the listing, we do not recommend investing in further content optimizations at this stage. Instead, we recommend focusing our efforts on improving the competitiveness of the offer, advertising efficiency and generating additional sales through Creator Connections.</p>
+  <div id="comments-s00"></div>
+</section>
+
+<!-- 1. Pricing -->
+<section class="section" id="s01">
+  <div class="section-header"><span class="section-num">01</span><span class="section-title">Pricing &amp; Promotional Strategy</span></div>
+  <p>We recommend reducing the selling price to $31.99 and introducing an additional 10% coupon, bringing the final customer price to $28.79.</p>
+  <p>The objective is to make the product more competitive, encourage more customers to purchase and establish consistent daily sales. We will closely monitor sales and conversion performance following the pricing change to assess its impact and determine our longer-term pricing strategy.</p>
+  <div id="comments-s01"></div>
+</section>
+
+<!-- 2. Creator Connections -->
+<section class="section" id="s02">
+  <div class="section-header"><span class="section-num">02</span><span class="section-title">Creator Connections</span></div>
+  <p>We recommend increasing the Creator Connections commission from 10% to 15–20% to make the product more attractive to creators and encourage more of them to promote it.</p>
+  <p>To maximize the impact of Creator Connections, we recommend taking a more proactive and consistent approach:</p>
+  <ul class="bullet-list">
+    <li>Launch a new campaign every two weeks.</li>
+    <li>Actively reach out to relevant creators and follow up with them.</li>
+    <li>Monitor creator participation, generated content and sales.</li>
+  </ul>
+  <p>The objective is to build a consistent stream of new creators promoting the product, increase product visibility and generate additional sales beyond traditional Amazon advertising.</p>
+  <div id="comments-s02"></div>
+</section>
+
+<!-- 3. PPC -->
+<section class="section" id="s03">
+  <div class="section-header"><span class="section-num">03</span><span class="section-title">PPC Strategy</span></div>
+
+  <h3 class="sub-heading">Summary</h3>
+  <p>Every ad driven sale is currently losing money. The cause is the combination of expensive clicks and low conversion, not spend alone. The plan below cuts the budget to $600/month, sets bid caps based on each term's conversion rate, and pauses the campaigns and tactics that have repeatedly failed. PPC alone will not grow sales; growth has to come from the new price, a coupon, Creator Connections and reviews.</p>
+
+  <h3 class="sub-heading">The core issue: cost per order</h3>
+  <p>At $31.99, each sale leaves about $12.41 after COGS ($8.85), FBA ($5.93) and the 15% referral fee. To break even, one ad order can cost at most about $12.41 in clicks. How much we can pay per click depends on conversion rate:</p>
+  <div class="table-wrap fit"><table class="data narrow">
+    <thead><tr><th>Conversion rate</th><th class="num">Max we can pay per click</th></tr></thead>
+    <tbody>
+      <tr><td>2%</td><td class="num">$0.25</td></tr>
+      <tr><td>5%</td><td class="num">$0.62</td></tr>
+      <tr><td>8%</td><td class="num">$0.99</td></tr>
+      <tr><td>10%</td><td class="num">$1.24</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub-heading">How it has moved over the year</h3>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>Month</th><th class="num">Ad conversion rate</th><th class="num">Cost per click</th><th class="num">Cost per ad order</th></tr></thead>
+    <tbody>
+      <tr><td>May (best month)</td><td class="num">3.9%</td><td class="num">$1.19</td><td class="num">$30</td></tr>
+      <tr><td>July</td><td class="num">3.2%</td><td class="num">$2.02</td><td class="num">$63</td></tr>
+      <tr><td>October</td><td class="num">2.9%</td><td class="num">$2.70</td><td class="num">$93</td></tr>
+      <tr><td>November</td><td class="num">2.1%</td><td class="num">$2.51</td><td class="num">$120</td></tr>
+    </tbody>
+  </table></div>
+  <p>Cost per order has risen about 4x since May, driven by two things:</p>
+  <ul class="bullet-list">
+    <li>Clicks got about 2x more expensive ($1.19 to $2.51), mostly from ranking pushes, catch-all expansion and high Top of Search bids.</li>
+    <li>Conversion dropped by about half (3.9% to 2.1%), as spend moved to broader, lower-intent terms and competitor pages.</li>
+  </ul>
+  <div class="statement"><p>Even in May, our best month, each ad order cost more than the margin it brought in.</p></div>
+
+  <h3 class="sub-heading">Campaign performance, last 30 days</h3>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>Campaign</th><th class="num">Spend</th><th class="num">Clicks</th><th class="num">CVR</th><th class="num">CPC</th><th class="num">Cost/order</th></tr></thead>
+    <tbody>
+      <tr><td>PAT Catch All Expanded (now paused)</td><td class="num">$630</td><td class="num">89</td><td class="num">2.2%</td><td class="num">$7.08</td><td class="num">$315</td></tr>
+      <tr><td>Exact back lotion applicator</td><td class="num">$303</td><td class="num">172</td><td class="num">1.2%</td><td class="num">$1.76</td><td class="num">$152</td></tr>
+      <tr><td>Phrase Catch All</td><td class="num">$346</td><td class="num">149</td><td class="num">2.7%</td><td class="num">$2.32</td><td class="num">$86</td></tr>
+      <tr><td>PAT Catch All</td><td class="num">$295</td><td class="num">125</td><td class="num">3.2%</td><td class="num">$2.36</td><td class="num">$74</td></tr>
+      <tr><td>Auto</td><td class="num">$62</td><td class="num">81</td><td class="num">1.2%</td><td class="num">$0.77</td><td class="num">$62</td></tr>
+      <tr><td>Bulk Auto ($0.45 bids)</td><td class="num">$13</td><td class="num">19</td><td class="num">5.3%</td><td class="num">$0.69</td><td class="num">$13</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="bullet-list">
+    <li>back lotion applicator has a normal CPC, but only 1.2% of clicks convert. That is a targeting problem. Over 60 days it took 239 clicks for 2 orders, and it also underperformed in April and August.</li>
+    <li>Bulk Auto is the only campaign near break-even, because cheap clicks still convert there.</li>
+  </ul>
+
+  <h3 class="sub-heading">Where conversion is strong (last 60 days)</h3>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>Search term / target</th><th class="num">Clicks</th><th class="num">CVR</th><th class="num">Cost/order</th></tr></thead>
+    <tbody>
+      <tr><td>self tanning lotion</td><td class="num">18</td><td class="num">11%</td><td class="num">$26</td></tr>
+      <tr><td>tanning mitt</td><td class="num">7</td><td class="num">14%</td><td class="num">$24</td></tr>
+      <tr><td>tanning bed lotion</td><td class="num">10</td><td class="num">10%</td><td class="num">$26</td></tr>
+      <tr><td>tanning bed accessories</td><td class="num">10</td><td class="num">10%</td><td class="num">$22</td></tr>
+      <tr><td>back tanning applicator</td><td class="num">33</td><td class="num">6%</td><td class="num">$35</td></tr>
+      <tr><td>B09NW8ZZ47 (competitor ASIN)</td><td class="num">16</td><td class="num">6%</td><td class="num">$24</td></tr>
+      <tr><td>B0D1CPKXBG (competitor ASIN)</td><td class="num">5</td><td class="num">40%</td><td class="num">$18</td></tr>
+    </tbody>
+  </table></div>
+  <p>These terms convert 3-5x better than the account average, but still lose money at today's bids: we pay $2-3 per click where $1.00-1.25 would break even. Each rests on only 1-2 orders, so they are the best signals we have but not proven yet. That is why the plan caps bids rather than scaling spend.</p>
+
+  <h3 class="sub-heading">What we have already tried</h3>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>Tactic</th><th>What happened</th></tr></thead>
+    <tbody>
+      <tr><td>Heavy launch spend (Mar-Apr)</td><td>Volume, but losses every month</td></tr>
+      <tr><td>Ranking pushes on high volume terms</td><td>Raised CPC, low conversion, rank went backwards</td></tr>
+      <tr><td>Catch all expansion</td><td>Became the biggest bleeders</td></tr>
+      <tr><td>Deep spend cuts</td><td>Better efficiency, but volume collapsed</td></tr>
+      <tr><td>Placement changes, re enabling past winners</td><td>Short lift, then faded</td></tr>
+      <tr><td>PBDD at 30% off</td><td>Conversion rose to about 4.3%, did not last</td></tr>
+      <tr><td>BFCM at $31.99</td><td>Mostly zero sale days; competitors discounted harder</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub-heading">The plan</h3>
+  <div class="red-label">Budget and bid rule</div>
+  <ul class="bullet-list">
+    <li>Budget: $600/month (about $20/day), with a hard daily cap.</li>
+    <li>Bid rule: max bid = $12.41 × the term's conversion rate.</li>
+    <li>Proven terms at 8-10% CVR: cap around $1.00-1.25.</li>
+    <li>Untested or low converting terms: $0.40-0.50, so we only take cheap clicks.</li>
+  </ul>
+  <div class="red-label">Pause now</div>
+  <ul class="bullet-list">
+    <li>PAT Catch All Expanded (done)</li>
+    <li>All exact ranking and Rank Radar campaigns, including back lotion applicator</li>
+    <li>SD Awareness</li>
+    <li>Any campaigns sitting on $100 daily budgets</li>
+  </ul>
+  <div class="red-label">Negate</div>
+  <p>Zero order search terms and ASINs from the last 60 days, including self tan remover, spray tan, indoor tanning lotion, long handle lotion applicator for back, and about 8 competitor ASINs.</p>
+  <div class="red-label">Keep and rebuild</div>
+  <ol class="num-list">
+    <li>Low bid auto campaign (around $0.45)</li>
+    <li>Exact match on the converting terms above, capped at about $1.00</li>
+    <li>Product targeting on the 2-3 converting competitor ASINs, capped at about $1.25</li>
+    <li>A small branded campaign and Sponsored Brands video using the creator content</li>
+    <li>No ranking pushes until conversion improves</li>
+  </ol>
+
+  <h3 class="sub-heading">What to expect</h3>
+  <p>$600/month at about $1 CPC buys roughly 500–600 clicks. At 3-4% conversion, that is about 15–24 ad orders a month at roughly $25–35 each, down from $120 now. That is a large cut in losses, but not break-even. The real unlock is conversion: if the coupon, reviews and creator content lift ad conversion to 8% or more, cost per order drops toward $12 and we can start scaling again.</p>
+
+  <h3 class="sub-heading">30 day targets</h3>
+  <div class="table-wrap fit"><table class="data narrow">
+    <thead><tr><th>Metric</th><th>Target</th></tr></thead>
+    <tbody>
+      <tr><td>Monthly ad spend</td><td>≤ $600</td></tr>
+      <tr><td>Ad conversion rate</td><td>≥ 4%</td></tr>
+      <tr><td>Cost per click</td><td>≤ $1.25</td></tr>
+      <tr><td>Cost per ad order</td><td>&lt; $35</td></tr>
+      <tr><td>Total orders</td><td>At least 1 per day</td></tr>
+    </tbody>
+  </table></div>
+  <div id="comments-s03"></div>
+</section>
+
+<!-- 4. Tracker -->
+<section class="section" id="s04">
+  <div class="section-header"><span class="section-num">04</span><span class="section-title">Implementation Tracker</span></div>
+  <div id="trackerRoot"></div>
+  <div id="comments-s04"></div>
+</section>
+
+</main>
+
+<footer><div class="inner"><span><b>For The Record<span class="colon">:</span></b> Caicos Cove · Recovery Plan</span><span>December 2026</span></div></footer>
+
+<script>
+const SUPABASE_URL = 'https://zbcqdcwibbuyfmytfngn.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpiY3FkY3dpYmJ1eWZteXRmbmduIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIyOTgyNTEsImV4cCI6MjA5Nzg3NDI1MX0.gXJna_dG08OVNyQy6VyakhJ7ays93ibLlWCDrS6W1RM';
+const DOC_PREFIX = 'caicos-cove-q4-2026';
+
+const SECTIONS = {
+  's00':'Strategic Direction',
+  's01':'01 · Pricing & Promotional Strategy',
+  's02':'02 · Creator Connections',
+  's03':'03 · PPC Strategy',
+  's04':'04 · Implementation Tracker'
+};
+
+/* ---------- UI chrome ---------- */
+function toggleMenu(){document.getElementById('navMobile').classList.toggle('open')}
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur='';document.querySelectorAll('.section').forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id});
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.section').forEach(s=>io.observe(s));
+
+function escHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function formatDate(iso){
+  const d=new Date(iso);
+  return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
+    +' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+}
+function getName(){try{return localStorage.getItem('ftr-name')||''}catch(e){return ''}}
+function setName(v){try{localStorage.setItem('ftr-name',v)}catch(e){}}
+
+/* ---------- Section comments ---------- */
+async function fetchComments(){
+  try{
+    const sectionIds=Object.keys(SECTIONS).map(s=>`${DOC_PREFIX}-${s}`);
+    const r=await fetch(
+      `${SUPABASE_URL}/rest/v1/comments?section_id=in.(${sectionIds.map(s=>`"${s}"`).join(',')})&order=created_at.asc`,
+      {headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`}}
+    );
+    if(!r.ok) return [];
+    const rows=await r.json();
+    return rows.map(c=>({...c,sectionId:c.section_id.slice(DOC_PREFIX.length+1)}));
+  }catch(e){return []}
+}
+async function saveComment(sectionId,name,body){
+  const r=await fetch(`${SUPABASE_URL}/rest/v1/comments`,{
+    method:'POST',
+    headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`,'Content-Type':'application/json','Prefer':'return=representation'},
+    body:JSON.stringify({section_id:`${DOC_PREFIX}-${sectionId}`,name:name||'Anonymous',body})
+  });
+  if(!r.ok) throw new Error('Failed to save');
+  return await fetchComments();
+}
+function renderSection(id,comments){
+  const host=document.getElementById('comments-'+id);if(!host)return;
+  const list=comments.filter(c=>c.sectionId===id);
+  const wasOpen=document.getElementById('panel-'+id)?.classList.contains('open');
+  host.innerHTML=`
+    <button class="section-comment-btn" onclick="togglePanel('${id}')">Comments <span class="cb-count">${list.length}</span></button>
+    <div class="comment-panel${wasOpen?' open':''}" id="panel-${id}">
+      ${list.length?list.map(c=>`<div class="comment-item"><span class="comment-item-name">${escHtml(c.name)}</span><span class="comment-item-time">${formatDate(c.created_at)}</span><div class="comment-item-text">${escHtml(c.body)}</div></div>`).join(''):'<div class="no-comments">No comments yet.</div>'}
+      <div class="comment-form">
+        <textarea id="txt-${id}" placeholder="Add a comment on ${escHtml(SECTIONS[id])}"></textarea>
+        <div class="comment-form-row">
+          <input type="text" id="name-${id}" placeholder="Your name" value="${escHtml(getName())}">
+          <button class="comment-post-btn" onclick="postComment('${id}')">Post</button>
+          <span class="comment-status" id="st-${id}"></span>
+        </div>
+      </div>
+    </div>`;
+}
+function togglePanel(sectionId){
+  const panel=document.getElementById('panel-'+sectionId);
+  panel.classList.toggle('open');
+  if(panel.classList.contains('open')){setTimeout(()=>{const t=document.getElementById('txt-'+sectionId);if(t)t.focus()},50)}
+}
+async function postComment(id){
+  const body=document.getElementById('txt-'+id).value.trim();
+  const name=document.getElementById('name-'+id).value.trim();
+  const st=document.getElementById('st-'+id);
+  if(!body){st.textContent='Write a comment first.';return}
+  if(name)setName(name);
+  st.textContent='Posting…';
+  try{const all=await saveComment(id,name,body);Object.keys(SECTIONS).forEach(s=>renderSection(s,all))}
+  catch(e){st.textContent='Could not post. Check your connection and try again.'}
+}
+async function initComments(){
+  const comments=await fetchComments();
+  Object.keys(SECTIONS).forEach(id=>renderSection(id,comments));
+  setTimeout(()=>{
+    Object.keys(SECTIONS).forEach(id=>{
+      const panel=document.getElementById('panel-'+id);
+      const hasComments=comments.some(c=>c.sectionId===id);
+      if(panel&&hasComments)panel.classList.add('open');
+    });
+  },200);
+}
+
+/* ============================================================
+     TRACKER — event-sourced (append-only) through the same shared
+     Supabase "comments" table, using a distinct key pattern (~) so it
+     never collides with the dash-based section comment keys above.
+
+     Ops per event:
+       add    { action, group }   — creates a new item (group = Area)
+       status { status }          — Pending / In Progress / Complete
+       edit   { action }          — rewrites the action text
+       comment{ text }            — appends a threaded comment
+       delete {}                  — soft-removes the item
+     ============================================================ */
+  const TRACKER_LIKE=`${DOC_PREFIX}~*`;
+
+  async function fetchTrackerEvents(){
+    try{
+      const r=await fetch(`${SUPABASE_URL}/rest/v1/comments?section_id=like.${TRACKER_LIKE}&order=created_at.asc`,
+        {headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${SUPABASE_KEY}`}});
+      if(!r.ok) throw new Error('fetch failed');
+      return await r.json();
+    }catch(e){ console.error(e); return null; }
+  }
+
+  async function pushTrackerEvent(phaseKey,itemId,author,payload){
+    const section_id=`${DOC_PREFIX}~${phaseKey}~${itemId}`;
+    const r=await fetch(`${SUPABASE_URL}/rest/v1/comments`,{
+      method:'POST',
+      headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${SUPABASE_KEY}`,
+               'Content-Type':'application/json','Prefer':'return=representation'},
+      body:JSON.stringify({section_id,name:author||'Team',body:JSON.stringify(payload)})
+    });
+    if(!r.ok) throw new Error('save failed');
+    return await r.json();
+  }
+
+  function buildPhaseState(events,phaseKey,seedItems){
+    const items={};
+    seedItems.forEach(s=>{ items[s.id]={id:s.id,action:s.action,group:s.group||null,status:'Pending',deleted:false,comments:[]}; });
+    (events||[]).forEach(ev=>{
+      const parts=ev.section_id.split('~');
+      if(parts[1]!==phaseKey) return;
+      const itemId=parts[2];
+      let payload; try{ payload=JSON.parse(ev.body); }catch(e){ return; }
+      if(!items[itemId]) items[itemId]={id:itemId,action:'',group:null,status:'Pending',deleted:false,comments:[]};
+      if(payload.op==='add'){
+        items[itemId].action=payload.action;
+        items[itemId].group=payload.group||null;
+        items[itemId].status='Pending';
+        items[itemId].deleted=false;
+      }else if(payload.op==='status'){
+        items[itemId].status=payload.status;
+      }else if(payload.op==='edit'){
+        items[itemId].action=payload.action;
+      }else if(payload.op==='delete'){
+        items[itemId].deleted=true;
+      }else if(payload.op==='comment'){
+        items[itemId].comments.push({name:ev.name,text:payload.text,created_at:ev.created_at});
+      }
+    });
+    return Object.values(items).filter(i=>!i.deleted && i.action);
+  }
+
+  function statusClass(status){ return 'status-'+String(status).toLowerCase().replace(/\s+/g,'-'); }
+
+  /* PHASES — seeded verbatim from the Implementation Tracker in the Recovery Plan (one phase per focus area).
+     Statuses "Pending approval" and "Partially completed" from the plan start as Pending. */
+  const PHASES=[
+    {key:'pricing',label:'Pricing & Promotions',seed:[
+      {id:'p1i1',action:'Reduce the selling price to $31.99 and introduce a 10% coupon.'}
+    ]},
+    {key:'ppc',label:'PPC',seed:[
+      {id:'p2i1',action:'Reduce the monthly PPC budget to $600 and establish bid and spend constraints based on the updated pricing and margins.'},
+      {id:'p2i2',action:'Pause inefficient campaigns and ranking initiatives, and negate underperforming search terms and ASINs.'},
+      {id:'p2i3',action:'Restructure campaigns around low-bid auto, higher-converting search terms and competitor ASINs, branded searches and Sponsored Brands video.'}
+    ]},
+    {key:'creator',label:'Creator Connections',seed:[
+      {id:'p3i1',action:'Launch a new campaign with an increased commission rate of 15–20%.'},
+      {id:'p3i2',action:'Establish an ongoing creator acquisition process, including biweekly campaign launches, consistent outreach and follow-ups.'}
+    ]},
+    {key:'tracking',label:'Performance Tracking',seed:[
+      {id:'p4i1',action:'Monitor sales, conversion, PPC efficiency and Creator Connections performance.'}
+    ]},
+    {key:'review',label:'Performance Review',seed:[
+      {id:'p5i1',action:'Evaluate performance against the 30-day targets and determine next steps.'}
+    ]}
+  ];
+
+  const STATUS_OPTIONS=['Pending','In Progress','Complete'];
+  let ALL_TRACKER_EVENTS=[];
+
+  function renderTracker(){
+    const root=document.getElementById('trackerRoot');
+    root.innerHTML='';
+    let total=0,complete=0;
+    const phaseStates=PHASES.map(phase=>{
+      const items=buildPhaseState(ALL_TRACKER_EVENTS,phase.key,phase.seed);
+      total+=items.length;
+      complete+=items.filter(i=>i.status==='Complete').length;
+      return {phase,items};
+    });
+
+    const overallPct=total?Math.round((complete/total)*100):0;
+    const progressWrap=document.createElement('div');
+    progressWrap.className='tk-progress-wrap';
+    progressWrap.innerHTML=`
+      <div class="tk-progress-stat">${complete}<span>/${total}</span></div>
+      <div class="tk-progress-track"><div class="tk-progress-fill" style="width:${overallPct}%"></div></div>
+      <div class="tk-progress-lbl">${overallPct}% Complete</div>`;
+    root.appendChild(progressWrap);
+
+    phaseStates.forEach(({phase,items})=>{
+      const wrap=document.createElement('div');
+      wrap.className='tk-phase';
+      wrap.innerHTML=`
+        <div class="tk-phase-hdr">
+          <div class="tk-phase-rule"></div>
+          <div class="tk-phase-pill"><span class="tk-phase-lbl">${escHtml(phase.label)}</span></div>
+          <div class="tk-phase-rule"></div>
+        </div>
+        <div class="tk-body-mobile"></div>
+        <div class="tk-table-wrap"></div>
+        <button class="tk-add-toggle" data-role="add-toggle">+ Add Action to ${escHtml(phase.label)}</button>
+        <div class="tk-add-form" style="display:none;">
+          <input type="text" class="tk-add-area" placeholder="Area (optional)" data-role="add-area">
+          <input type="text" placeholder="New action…" data-role="add-input">
+          <button class="tk-add-btn" data-role="add-submit">Add</button>
+        </div>`;
+      root.appendChild(wrap);
+
+      const body=wrap.querySelector('.tk-body-mobile');
+      items.forEach(i=>body.appendChild(renderTrackerCard(phase.key,i)));
+      wrap.querySelector('.tk-table-wrap').appendChild(renderTrackerTable(phase.key,items));
+
+      wrap.querySelector('[data-role="add-toggle"]').addEventListener('click',()=>{
+        const form=wrap.querySelector('.tk-add-form');
+        form.style.display=form.style.display==='none'?'flex':'none';
+        if(form.style.display==='flex') form.querySelector('[data-role="add-input"]').focus();
+      });
+      wrap.querySelector('[data-role="add-submit"]').addEventListener('click',async()=>{
+        const input=wrap.querySelector('[data-role="add-input"]');
+        const areaInput=wrap.querySelector('[data-role="add-area"]');
+        const val=input.value.trim();
+        if(!val) return;
+        const newId='new-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
+        const btn=wrap.querySelector('[data-role="add-submit"]');
+        btn.disabled=true; btn.textContent='Adding…';
+        try{
+          await pushTrackerEvent(phase.key,newId,'Team',{op:'add',action:val,group:areaInput.value.trim()||null});
+          await reloadTracker();
+        }catch(e){
+          alert('Could not add action — check your connection and try again.');
+          btn.disabled=false; btn.textContent='Add';
+        }
+      });
+    });
+  }
+
+  function commentPanelBodyHTML(domId,item){
+    const commentCount=(item.comments||[]).length;
+    const thread=commentCount===0
+      ?'<p class="tk-no-comments">No comments yet on this action.</p>'
+      :item.comments.map(c=>`
+          <div class="tk-comment-item">
+            <div class="tk-comment-item-header">
+              <span class="tk-comment-item-name">${escHtml(c.name||'Anonymous')}</span>
+              <span class="tk-comment-item-time">${formatDate(c.created_at)}</span>
+            </div>
+            <p class="tk-comment-item-text">${escHtml(c.text)}</p>
+          </div>`).join('');
+    return `
+      <div class="tk-comment-thread">${thread}</div>
+      <div class="tk-comment-form">
+        <textarea id="tk-txt-${domId}" rows="2" placeholder="Add a comment on this action..."></textarea>
+        <div class="tk-comment-form-row">
+          <input type="text" id="tk-name-${domId}" placeholder="Your name (optional)">
+          <button class="tk-comment-post-btn" id="tk-btn-${domId}" data-role="comment-post">Post</button>
+        </div>
+        <div class="tk-comment-status" id="tk-status-msg-${domId}"></div>
+      </div>`;
+  }
+
+  function wireCommentForm(container,phaseKey,item,domId){
+    container.querySelector('[data-role="comment-post"]').addEventListener('click',async()=>{
+      const txt=document.getElementById(`tk-txt-${domId}`);
+      const nameEl=document.getElementById(`tk-name-${domId}`);
+      const btn=document.getElementById(`tk-btn-${domId}`);
+      const status=document.getElementById(`tk-status-msg-${domId}`);
+      const body=txt.value.trim();
+      if(!body){status.textContent='Please write something first.';status.style.color='#C0392B';return;}
+      btn.disabled=true; status.textContent='Posting...'; status.style.color='var(--muted)';
+      try{
+        await pushTrackerEvent(phaseKey,item.id,nameEl.value.trim()||'Anonymous',{op:'comment',text:body});
+        await reloadTracker(domId);
+      }catch(e){
+        status.textContent='Failed to post. Please try again.'; status.style.color='#C0392B';
+        btn.disabled=false;
+      }
+    });
+  }
+
+  function editWrapHTML(item){
+    return `
+      <div class="tk-edit-wrap" data-role="edit-wrap">
+        <textarea class="tk-edit-textarea" data-role="edit-textarea">${escHtml(item.action)}</textarea>
+        <div class="tk-edit-actions">
+          <button class="tk-edit-save" data-role="edit-save">Save</button>
+          <button class="tk-edit-cancel" data-role="edit-cancel">Cancel</button>
+        </div>
+      </div>`;
+  }
+
+  function wireEditControls(container,phaseKey,item,domId){
+    const actionTextEl=container.querySelector('[data-role="action-text"]');
+    const editWrap=container.querySelector('[data-role="edit-wrap"]');
+    const textarea=container.querySelector('[data-role="edit-textarea"]');
+    const saveBtn=container.querySelector('[data-role="edit-save"]');
+    container.querySelector('[data-role="edit-toggle"]').addEventListener('click',()=>{
+      actionTextEl.classList.add('hidden');
+      editWrap.classList.add('open');
+      textarea.focus();
+      textarea.setSelectionRange(textarea.value.length,textarea.value.length);
+    });
+    container.querySelector('[data-role="edit-cancel"]').addEventListener('click',()=>{
+      textarea.value=item.action;
+      editWrap.classList.remove('open');
+      actionTextEl.classList.remove('hidden');
+    });
+    saveBtn.addEventListener('click',async()=>{
+      const newVal=textarea.value.trim();
+      if(!newVal) return;
+      saveBtn.disabled=true; saveBtn.textContent='Saving…';
+      try{
+        await pushTrackerEvent(phaseKey,item.id,'Team',{op:'edit',action:newVal});
+        await reloadTracker();
+      }catch(e){
+        alert('Could not save the edit — check your connection and try again.');
+        saveBtn.disabled=false; saveBtn.textContent='Save';
+      }
+    });
+  }
+
+  function wireStatusAndDelete(container,phaseKey,item){
+    const select=container.querySelector('[data-role="status"]');
+    select.innerHTML=STATUS_OPTIONS.map(o=>`<option value="${o}" ${o===item.status?'selected':''}>${o}</option>`).join('');
+    select.addEventListener('change',async e=>{
+      const newStatus=e.target.value;
+      select.className='tk-status-select '+statusClass(newStatus);
+      try{ await pushTrackerEvent(phaseKey,item.id,'Team',{op:'status',status:newStatus}); }
+      catch(err){ alert('Could not save status — check your connection.'); }
+      await reloadTracker();
+    });
+    container.querySelector('[data-role="delete"]').addEventListener('click',async()=>{
+      if(!confirm('Remove this action from the tracker? This cannot be undone.')) return;
+      try{ await pushTrackerEvent(phaseKey,item.id,'Team',{op:'delete'}); await reloadTracker(); }
+      catch(e){ alert('Could not remove action — check your connection.'); }
+    });
+  }
+
+  const ICON_EDIT='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>';
+  const ICON_COMMENT='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+
+  /* ---------- mobile card ---------- */
+  function renderTrackerCard(phaseKey,item){
+    const domId=`m-${phaseKey}-${item.id}`;
+    const commentCount=(item.comments||[]).length;
+    const card=document.createElement('div');
+    card.className='tk-card';
+    card.innerHTML=`
+      <div class="tk-card-top">
+        <div class="tk-action-wrap">
+          ${item.group?`<div class="tk-area">${escHtml(item.group)}</div>`:''}
+          <div class="tk-action" data-role="action-text">${escHtml(item.action)}</div>
+          ${editWrapHTML(item)}
+        </div>
+        <div class="tk-card-controls">
+          <button class="tk-icon-btn" data-role="edit-toggle" title="Edit action">${ICON_EDIT}</button>
+          <button class="tk-comment-btn ${commentCount>0?'has-comments':''}" data-role="comment-toggle" title="Comments">
+            ${ICON_COMMENT} Comment ${commentCount>0?`<span class="tk-badge">${commentCount}</span>`:''}
+          </button>
+          <button class="tk-icon-btn" data-role="delete" title="Remove">✕</button>
+        </div>
+      </div>
+      <span class="tk-status-label">Status</span>
+      <select class="tk-status-select ${statusClass(item.status)}" data-role="status"></select>
+      <div class="tk-comment-panel" id="tk-panel-${domId}">${commentPanelBodyHTML(domId,item)}</div>`;
+
+    wireEditControls(card,phaseKey,item,domId);
+    wireStatusAndDelete(card,phaseKey,item);
+    card.querySelector('[data-role="comment-toggle"]').addEventListener('click',()=>{
+      const panel=card.querySelector(`#tk-panel-${domId}`);
+      panel.classList.toggle('open');
+      if(panel.classList.contains('open')) setTimeout(()=>{const t=document.getElementById(`tk-txt-${domId}`);if(t)t.focus();},50);
+    });
+    wireCommentForm(card,phaseKey,item,domId);
+    return card;
+  }
+
+  /* ---------- desktop table ---------- */
+  function renderTrackerTable(phaseKey,items){
+    const table=document.createElement('table');
+    table.className='tk-table';
+    const showArea=items.some(i=>i.group);
+    table.innerHTML=`
+      <thead><tr>
+        ${showArea?'<th>Area</th>':''}<th>Key Actions</th>
+        <th class="tk-th-center">Status</th><th class="tk-th-center">Edit</th>
+        <th class="tk-th-center">Comments</th><th class="tk-th-center"></th>
+      </tr></thead><tbody></tbody>`;
+    const tbody=table.querySelector('tbody');
+
+    items.forEach(item=>{
+      const domId=`t-${phaseKey}-${item.id}`;
+      const commentCount=(item.comments||[]).length;
+      const row=document.createElement('tr');
+      row.className='tk-row';
+      row.innerHTML=`
+        ${showArea?`<td class="tk-td-area">${item.group?escHtml(item.group):'—'}</td>`:''}
+        <td class="tk-td-action">
+          <div class="tk-action" data-role="action-text">${escHtml(item.action)}</div>
+          ${editWrapHTML(item)}
+        </td>
+        <td class="tk-td-status"><select class="tk-status-select ${statusClass(item.status)}" data-role="status"></select></td>
+        <td class="tk-td-edit"><button class="tk-icon-btn" data-role="edit-toggle" title="Edit action">${ICON_EDIT}</button></td>
+        <td class="tk-td-comments"><button class="tk-icon-btn ${commentCount>0?'has-comments':''}" data-role="comment-toggle" title="Comments">${ICON_COMMENT}${commentCount>0?`<span class="tk-badge">${commentCount}</span>`:''}</button></td>
+        <td class="tk-td-delete"><button class="tk-icon-btn" data-role="delete" title="Remove">✕</button></td>`;
+
+      const commentRow=document.createElement('tr');
+      commentRow.className='tk-comment-row';
+      commentRow.id=`tk-panel-${domId}`;
+      commentRow.innerHTML=`<td colspan="${showArea?6:5}"><div class="tk-comment-row-inner">${commentPanelBodyHTML(domId,item)}</div></td>`;
+
+      wireEditControls(row,phaseKey,item,domId);
+      wireStatusAndDelete(row,phaseKey,item);
+      row.querySelector('[data-role="comment-toggle"]').addEventListener('click',()=>{
+        commentRow.classList.toggle('open');
+        if(commentRow.classList.contains('open')) setTimeout(()=>{const t=document.getElementById(`tk-txt-${domId}`);if(t)t.focus();},50);
+      });
+      wireCommentForm(commentRow,phaseKey,item,domId);
+
+      tbody.appendChild(row);
+      tbody.appendChild(commentRow);
+    });
+    return table;
+  }
+
+  async function reloadTracker(reopenDomId){
+    const events=await fetchTrackerEvents();
+    if(events!==null) ALL_TRACKER_EVENTS=events;
+    renderTracker();
+    if(reopenDomId){
+      const panel=document.getElementById('tk-panel-'+reopenDomId);
+      if(panel) panel.classList.add('open');
+    }
+  }
+
+initComments();
+reloadTracker();
+</script>
+</body>
+</html>
